@@ -149,7 +149,7 @@
     }
     var cyc=Math.max(3,Math.min(365,parseInt(document.getElementById('cycleIn').value,10)||30));
     state.cyc=cyc; save();
-    var today=new Date(); today.setHours(0,0,0,0);
+    var today=calcSrc==='demo'?new Date(2026,11,4):new Date(); today.setHours(0,0,0,0);
     src.forEach(function(r){r.days=Math.round((today-r.d)/86400000);});
     var amts=src.map(function(r){return r.amt;}).sort(function(a,b){return b-a;});
     var topIdx=Math.max(0,Math.ceil(amts.length*0.2)-1);
@@ -260,7 +260,7 @@
   }
 
   /* ---------- 喚醒四要素檢查 ---------- */
-  var PUSHDEMO='好久不見！上次你帶走的伯爵磅蛋糕，這週換上冬季限定桂圓口味了。11/9、11/10 可以領賣貨便全站冷凍免運券，再用回歸碼 BACK50 折 50 元，11/30 前有效。想吃就點這裡 → https://myship.7-11.com.tw/';
+  var PUSHDEMO='好久不見！上次你帶走的伯爵磅蛋糕，這週換上冬季限定桂圓口味了。12/7 至 12/9 可以領賣貨便全站冷凍免運券，再用回歸碼 BACK50 折 50 元，12/31 前有效。想吃就點這裡 → https://myship.7-11.com.tw/';
   function pushCheck(){
     var t=(document.getElementById('pushIn').value||'').trim();
     var el=document.getElementById('pushOut');
@@ -291,7 +291,7 @@
 
   /* ---------- 15 秒腳本 ---------- */
   var SCKEYS=['who','hook','proof','cta'];
-  var SCDEMO={who:'沉睡客',hook:'冷凍蛋糕，也能吃出剛出爐的香？',proof:'切面特寫、回烤 30 秒、熱氣冒出來的瞬間',cta:'11/30 前輸入回歸碼 BACK50 折 50 元，點連結到賣貨便'};
+  var SCDEMO={who:'沉睡客',hook:'冷凍蛋糕，也能吃出剛出爐的香？',proof:'切面特寫、回烤 30 秒、熱氣冒出來的瞬間',cta:'12/31 前輸入回歸碼 BACK50 折 50 元，點連結到賣貨便'};
   function scText(){
     var g=function(k){return (state.sc[k]||'').trim();};
     if(!g('hook')&&!g('proof')&&!g('cta'))return '';
